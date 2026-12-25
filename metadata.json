@@ -1,0 +1,6 @@
+{
+  "name": "Stilldesk",
+  "description": "A calm Pomodoro focus timer and study desk with customizable durations, inline task tracking, daily focus streaks, and synthesized Web Audio chimes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

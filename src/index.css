@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D clay/toy buttons */
+.toy-btn {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms ease;
+}
+
+.toy-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.toy-btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.toy-card {
+  box-shadow:
+    0 10px 28px -8px rgba(59, 44, 88, 0.22),
+    0 4px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+/* Pet idle & reaction animations */
+@keyframes pet-breathe {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+  50% { transform: scaleY(1.035) scaleX(0.975) translateY(-3px); }
+}
+
+@keyframes pet-happy {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-22px) scale(1.05, 0.96) rotate(-4deg); }
+  50% { transform: translateY(0) scale(0.95, 1.04) rotate(0deg); }
+  75% { transform: translateY(-14px) scale(1.03, 0.98) rotate(4deg); }
+}
+
+@keyframes pet-eat {
+  0%, 100% { transform: scale(1) translateY(0); }
+  25% { transform: scale(1.06, 0.92) translateY(6px); }
+  50% { transform: scale(0.96, 1.06) translateY(-4px); }
+  75% { transform: scale(1.05, 0.94) translateY(5px); }
+}
+
+@keyframes pet-bathe {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-6deg) translateX(-5px) scale(0.98, 1.03); }
+  40% { transform: rotate(6deg) translateX(5px) scale(1.03, 0.97); }
+  60% { transform: rotate(-5deg) translateX(-4px) scale(0.99, 1.02); }
+  80% { transform: rotate(5deg) translateX(4px) scale(1.02, 0.98); }
+}
+
+@keyframes pet-sleep {
+  0%, 100% { transform: scaleY(0.94) scaleX(1.05) translateY(8px); }
+  50% { transform: scaleY(0.99) scaleX(1.02) translateY(5px); }
+}
+
+@keyframes pet-play {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  30% { transform: translateY(-30px) rotate(-10deg) scale(1.08); }
+  60% { transform: translateY(-12px) rotate(12deg) scale(1.04); }
+  85% { transform: translateY(2px) rotate(-3deg) scale(0.96, 1.04); }
+}
+
+@keyframes pet-petted {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.07, 0.93) rotate(-5deg); }
+  50% { transform: scale(0.96, 1.05) rotate(5deg); }
+  80% { transform: scale(1.05, 0.95) rotate(-3deg); }
+}
+
+@keyframes pet-sad {
+  0%, 100% { transform: translateY(6px) scaleY(0.95) rotate(-1deg); }
+  50% { transform: translateY(8px) scaleY(0.92) rotate(1deg); }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes wing-flap {
+  0%, 100% { transform: rotate(-8deg) scaleY(1); }
+  50% { transform: rotate(16deg) scaleY(0.86); }
+}
+
+@keyframes ear-wiggle {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  94% { transform: rotate(-8deg); }
+  97% { transform: rotate(6deg); }
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.75); }
+  18% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -82px) scale(0.95); }
+}
+
+@keyframes bubble-rise {
+  0% { opacity: 0; transform: translateY(10px) scale(0.5); }
+  25% { opacity: 0.9; transform: translateY(-10px) scale(1); }
+  100% { opacity: 0; transform: translateY(-95px) translateX(12px) scale(1.15); }
+}
+
+@keyframes zzz-drift {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  25% { opacity: 1; transform: translate(14px, -20px) scale(1); }
+  100% { opacity: 0; transform: translate(34px, -78px) scale(1.25); }
+}
+
+@keyframes sparkle-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+}
+
+@keyframes gentle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes title-pop {
+  0% { opacity: 0; transform: scale(0.86) translateY(16px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes ball-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.anim-idle { animation: pet-breathe 2.9s ease-in-out infinite; }
+.anim-happy { animation: pet-happy 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+.anim-eat { animation: pet-eat 0.55s ease-in-out infinite; }
+.anim-bathe { animation: pet-bathe 0.65s ease-in-out infinite; }
+.anim-sleep { animation: pet-sleep 3.6s ease-in-out infinite; }
+.anim-play { animation: pet-play 0.68s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+.anim-petted { animation: pet-petted 0.55s ease-in-out infinite; }
+.anim-sad { animation: pet-sad 3s ease-in-out infinite; }
+
+.anim-tail { transform-origin: 65% 65%; animation: tail-wag 1.1s ease-in-out infinite; }
+.anim-wing-l { transform-origin: 100% 60%; animation: wing-flap 0.9s ease-in-out infinite; }
+.anim-wing-r { transform-origin: 0% 60%; animation: wing-flap 0.9s ease-in-out infinite reverse; }
+.anim-ear { transform-origin: 50% 90%; animation: ear-wiggle 4.2s ease-in-out infinite; }
+.anim-float-up { animation: float-up 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-bubble { animation: bubble-rise 1.9s ease-out forwards; }
+.anim-zzz { animation: zzz-drift 2.4s ease-out infinite; }
+.anim-sparkle { animation: sparkle-pulse 2.1s ease-in-out infinite; }
+.anim-bob { animation: gentle-bob 3.1s ease-in-out infinite; }
+.anim-title-pop { animation: title-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-ball-spin { animation: ball-spin 0.6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-idle,
+  .anim-happy,
+  .anim-eat,
+  .anim-bathe,
+  .anim-sleep,
+  .anim-play,
+  .anim-petted,
+  .anim-sad,
+  .anim-tail,
+  .anim-wing-l,
+  .anim-wing-r,
+  .anim-ear,
+  .anim-bob,
+  .anim-sparkle,
+  .anim-ball-spin {
+    animation: none !important;
+  }
+}
